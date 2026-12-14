@@ -15,7 +15,7 @@ from __future__ import annotations
 import html as _html
 from pathlib import Path
 
-from adapters.outbound import pixel_icons
+from adapters.outbound import pixel_icons, theme
 from domain.models import DomainBundle, LinkItem
 
 _HERE = Path(__file__).resolve().parent
@@ -82,57 +82,12 @@ _CSS = """
     *, *::before, *::after { box-sizing: border-box; }
     html { -webkit-text-size-adjust: 100%; }
 
-    :root {
-      --bg: #faf5eb;
-      --text: #1b1b1b;
-      --muted: #5f6368;
-      --rule: #e8dfcd;
-      --link: #1f4e8c;
-      --link-hover: #0f2d57;
-      --ic-ink: #2b2b2b;
-      --ic-paper: #ffffff;
-      --ic-blue: #4a6fa5;
-      --ic-sky: #b4c9e6;
-      --ic-gold: #e0b84a;
-      --ic-green: #5a9a5a;
-      --ic-red: #c8554f;
-      --ic-brown: #b38e63;
-      --ic-honey: #f3dc8b;
-      --ic-scholar: #4285f4;
-      --ic-scholarlight: #a1c2fa;
-      --ic-white: #ffffff;
-      --ic-cream: #f1dfbd;
-      --ic-walnut: #845d42;
-      --ic-terminalbg: #101b13;
-      --ic-terminalgreen: #39ff78;
-      --ic-chalkboard: #285848;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #16181b;
-        --text: #e6e6e6;
-        --muted: #9aa0a6;
-        --rule: #2d3035;
-        --link: #8db4e8;
-        --link-hover: #b9d2f3;
-        --ic-ink: #d6d6d6;
-        --ic-paper: #2b2e33;
-        --ic-blue: #6f94cc;
-        --ic-sky: #a9c1e4;
-        --ic-gold: #d9b24a;
-        --ic-green: #6fb36f;
-        --ic-red: #d9665f;
-        --ic-brown: #a98159;
-        --ic-honey: #e9cf7a;
-      }
-    }
-
     body {
       margin: 0;
       background: var(--bg);
-      color: var(--text);
-      font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif;
-      font-size: 17px;
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: var(--body-size);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
@@ -146,26 +101,10 @@ _CSS = """
       width: 32px; height: 32px; flex: none;
       image-rendering: pixelated;
     }
-    .ic-ink { fill: var(--ic-ink); }
-    .ic-paper { fill: var(--ic-paper); }
-    .ic-blue { fill: var(--ic-blue); }
-    .ic-sky { fill: var(--ic-sky); }
-    .ic-gold { fill: var(--ic-gold); }
-    .ic-green { fill: var(--ic-green); }
-    .ic-chalkboard { fill: var(--ic-chalkboard); }
-    .ic-red { fill: var(--ic-red); }
-    .ic-brown { fill: var(--ic-brown); }
-    .ic-honey { fill: var(--ic-honey); }
-    .ic-scholar { fill: var(--ic-scholar); }
-    .ic-scholarlight { fill: var(--ic-scholarlight); }
-    .ic-white { fill: var(--ic-white); }
-    .ic-cream { fill: var(--ic-cream); }
-    .ic-walnut { fill: var(--ic-walnut); }
-    .ic-terminalbg { fill: var(--ic-terminalbg); }
-    .ic-terminalgreen { fill: var(--ic-terminalgreen); }
 
     header { padding-top: 64px; padding-bottom: 8px; }
-    h1 { font-size: 2.1rem; font-weight: 600; line-height: 1.15; margin: 0 0 6px; letter-spacing: -0.01em; }
+    h1, h2, h3, dl.skills dt { font-weight: var(--heading-weight); }
+    h1 { font-size: 2.1rem; line-height: 1.15; margin: 0 0 6px; letter-spacing: -0.01em; }
     .role { margin: 0 0 14px; color: var(--muted); font-size: 1.05rem; }
     .contact { margin: 0; display: flex; flex-wrap: wrap; gap: 14px; margin-top: 4px; }
     .pbtn {
@@ -176,7 +115,7 @@ _CSS = """
     .pbtn:hover { text-decoration: none; transform: translateY(-3px); }
     .pbtn::after {
       content: attr(data-tip); position: absolute; top: calc(100% + 10px); left: 50%;
-      transform: translateX(-50%); background: var(--ic-ink); color: var(--bg);
+      transform: translateX(-50%); background: var(--ink); color: var(--bg);
       font-size: 0.75rem; line-height: 1.4; padding: 2px 8px; white-space: nowrap;
       opacity: 0; pointer-events: none; transition: opacity 0.1s; z-index: 2;
     }
@@ -190,10 +129,10 @@ _CSS = """
     #about { padding-top: 12px; }
     h2 {
       display: flex; align-items: center; gap: 0.5em;
-      font-size: 1.3rem; font-weight: 600; margin: 0 0 16px;
+      font-size: 1.3rem; margin: 0 0 16px;
       padding-bottom: 6px; border-bottom: 1px solid var(--rule);
     }
-    h3 { font-size: 1rem; font-weight: 600; margin: 0; }
+    h3 { font-size: 1rem; margin: 0; }
     p { margin: 0 0 10px; }
     .meta { color: var(--muted); font-size: 0.92rem; }
     .links { font-size: 0.92rem; }
@@ -220,7 +159,6 @@ _CSS = """
     ul.plain .pix { vertical-align: middle; margin: -6px 0.45em -6px 0; }
 
     dl.skills { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 20px; font-size: 0.97rem; }
-    dl.skills dt { font-weight: 600; }
     dl.skills dd { margin: 0; color: var(--muted); }
 
     footer { margin-top: 56px; padding-top: 16px; padding-bottom: 40px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.85rem; }
@@ -272,7 +210,6 @@ _CSS = """
     }
 
     @media (max-width: 600px) {
-      body { font-size: 16px; }
       header { padding-top: 40px; }
       h1 { font-size: 1.75rem; }
       .item-head { flex-direction: column; gap: 0; }
@@ -439,8 +376,8 @@ def render_site(bundle: DomainBundle) -> str:
   <meta name="description" content="{esc(personal.tagline)}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-  <style>{_CSS}
+  <link href="{esc(theme.FONT_URL)}" rel="stylesheet">
+  <style>{theme.stylesheet()}{_CSS}
   </style>
 </head>
 <body>
