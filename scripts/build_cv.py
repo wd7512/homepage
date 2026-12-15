@@ -16,8 +16,6 @@ import subprocess
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
-
 from adapters.inbound.markdown_loader import ContentError, load
 from adapters.outbound.latex import render_cv
 

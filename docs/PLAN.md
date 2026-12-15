@@ -20,8 +20,11 @@ src/
   domain/models.py                 # Pydantic v2 entities
   adapters/inbound/markdown_loader.py
   adapters/outbound/html.py
+  adapters/outbound/theme.py       # typography, colours and icon fills
+  adapters/outbound/style.css      # page styles inlined at build time
   adapters/outbound/latex.py
-  adapters/outbound/pixel_icons.py # 16x16 icon grids + SVG renderer
+  adapters/outbound/icons.json     # hand-drawn pixel grids
+  adapters/outbound/pixel_icons.py # shared symbol grid and SVG renderer
   adapters/outbound/icon_codec.json # trained 1-D latent decoder (generated)
   adapters/outbound/icon_codec.js   # inlined client-side decoder + slider
 scripts/
@@ -74,7 +77,7 @@ pixel-art icon.
 - **Model.** Each icon owns a scalar latent on a unit circle, spaced by
   visual similarity. A tiny implicit decoder (latent Fourier features plus
   per-pixel coordinate features, 32-32-23 MLP) maps `(z, x, y)` to a symbol.
-  ~3.2k parameters; reproduces all 32 icons exactly at their anchors.
+  ~3.2k parameters; reproduces all icons exactly at their anchors.
 - **Slider.** Adds a phase to every icon's latent (`z_i + bias mod 1`) and
   redraws every SVG carrying `data-pix`. At phase 0 the authored art is
   untouched; the page ships the decoder, not precomputed frames.
