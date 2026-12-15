@@ -87,14 +87,14 @@ _CSS = """
       background: var(--bg);
       color: var(--ink);
       font-family: var(--font);
-      font-size: var(--body-size);
+      font-size: var(--size-body);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
     header, main, footer { max-width: 720px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
 
     a { color: var(--link); text-decoration: none; }
-    a:hover { color: var(--link-hover); text-decoration: underline; }
+    a:hover { color: var(--ink); text-decoration: underline; }
     a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 
     .pix {
@@ -104,8 +104,8 @@ _CSS = """
 
     header { padding-top: 64px; padding-bottom: 8px; }
     h1, h2, h3, dl.skills dt { font-weight: var(--heading-weight); }
-    h1 { font-size: 2.1rem; line-height: 1.15; margin: 0 0 6px; letter-spacing: -0.01em; }
-    .role { margin: 0 0 14px; color: var(--muted); font-size: 1.05rem; }
+    h1 { font-size: var(--size-title); line-height: 1.15; margin: 0 0 6px; letter-spacing: -0.01em; }
+    .role { margin: 0 0 14px; color: var(--muted); }
     .contact { margin: 0; display: flex; flex-wrap: wrap; gap: 14px; margin-top: 4px; }
     .pbtn {
       position: relative; display: inline-flex; align-items: center; justify-content: center;
@@ -116,7 +116,7 @@ _CSS = """
     .pbtn::after {
       content: attr(data-tip); position: absolute; top: calc(100% + 10px); left: 50%;
       transform: translateX(-50%); background: var(--ink); color: var(--bg);
-      font-size: 0.75rem; line-height: 1.4; padding: 2px 8px; white-space: nowrap;
+      font-size: var(--size-caption); line-height: 1.4; padding: 2px 8px; white-space: nowrap;
       opacity: 0; pointer-events: none; transition: opacity 0.1s; z-index: 2;
     }
     .pbtn:hover::after, .pbtn:focus-visible::after { opacity: 1; }
@@ -129,39 +129,40 @@ _CSS = """
     #about { padding-top: 12px; }
     h2 {
       display: flex; align-items: center; gap: 0.5em;
-      font-size: 1.3rem; margin: 0 0 16px;
+      font-size: var(--size-section); margin: 0 0 16px;
       padding-bottom: 6px; border-bottom: 1px solid var(--rule);
     }
-    h3 { font-size: 1rem; margin: 0; }
+    h3 { font-size: inherit; margin: 0; }
     p { margin: 0 0 10px; }
-    .meta { color: var(--muted); font-size: 0.92rem; }
-    .links { font-size: 0.92rem; }
-    .when, .period { color: var(--muted); font-size: 0.92rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .meta, .links, .when, .period, .sub, footer { font-size: var(--size-small); }
+    .meta, .when, .period, .sub, footer { color: var(--muted); }
+    .when, .period { font-variant-numeric: tabular-nums; white-space: nowrap; }
 
     ol.pubs { list-style: none; margin: 0; padding: 0; }
     ol.pubs li { margin: 0 0 14px; }
     .pub-title { font-weight: 500; }
     .note { color: var(--muted); font-style: italic; }
 
+    .item, ul.plain, dl.skills { font-size: var(--size-content); }
     .item { margin: 0 0 22px; }
     .item-head {
       display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
     }
     .item-head h3 { display: flex; align-items: center; gap: 0.5em; }
     .item-head h3 .pix { align-self: center; margin: -6px 0; }
-    .item p { margin: 4px 0 6px; font-size: 0.97rem; }
-    .sub { margin: 0; color: var(--muted); font-style: italic; font-size: 0.95rem; }
-    .item ul { margin: 6px 0 0; padding-left: 1.2em; font-size: 0.95rem; }
+    .item p { margin: 4px 0 6px; }
+    .sub { margin: 0; font-style: italic; }
+    .item ul { margin: 6px 0 0; padding-left: 1.2em; }
     .item li { margin-bottom: 3px; }
 
     ul.plain { list-style: none; margin: 0; padding: 0; }
-    ul.plain li { margin: 0 0 12px; font-size: 0.97rem; }
+    ul.plain li { margin: 0 0 12px; }
     ul.plain .pix { vertical-align: middle; margin: -6px 0.45em -6px 0; }
 
-    dl.skills { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 20px; font-size: 0.97rem; }
+    dl.skills { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 20px; }
     dl.skills dd { margin: 0; color: var(--muted); }
 
-    footer { margin-top: 56px; padding-top: 16px; padding-bottom: 40px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.85rem; }
+    footer { margin-top: 56px; padding-top: 16px; padding-bottom: 40px; border-top: 1px solid var(--rule); }
 
     .sr-only {
       position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -198,7 +199,7 @@ _CSS = """
     .latent:focus-within input[type="range"]::-moz-range-track,
     .latent:hover input[type="range"]::-moz-range-track { background: var(--muted); }
     .latent-out {
-      position: absolute; right: 0; top: -17px; font-size: 0.7rem;
+      position: absolute; right: 0; top: -17px; font-size: var(--size-caption);
       color: var(--muted); font-variant-numeric: tabular-nums;
       opacity: 0; transition: opacity 0.12s; pointer-events: none;
     }
@@ -211,7 +212,6 @@ _CSS = """
 
     @media (max-width: 600px) {
       header { padding-top: 40px; }
-      h1 { font-size: 1.75rem; }
       .item-head { flex-direction: column; gap: 0; }
       dl.skills { grid-template-columns: 1fr; gap: 0; }
       dl.skills dd { margin-bottom: 8px; }

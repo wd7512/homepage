@@ -25,7 +25,7 @@ PALETTE: dict[str, str] = {
     "r": "red",
     "n": "brown",
     "h": "honey",  # light gold
-    "s": "scholar",  # Scholar blue (fixed in both themes)
+    "s": "scholar",
     "c": "scholarlight",
     "x": "white",  # pure white (fixed in both themes)
     "p": "cream",  # chessboard colours stay warm in both themes
