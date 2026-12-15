@@ -86,31 +86,25 @@ class LinkItem(StrictBase):
     url: HttpUrl
 
 
-class ResearchProject(OrderedMixin):
+class Project(OrderedMixin):
     title: NonEmpty
     tags: list[NonEmpty] = []
     year: NonEmpty
     # May be empty (e.g. manuscript prepared but not yet public).
     links: list[LinkItem] = []
     body: NonEmpty
+    # Optional name of a decorative pixel-art icon (website only).
+    icon: NonEmpty | None = None
+    # Optional curated ordering for the CV. Falls back to `order`.
+    cv_order: Annotated[int, Field(ge=1)] | None = None
+
+
+class ResearchProject(Project):
     kind: Literal["research"] = "research"
-    # Optional name of a decorative pixel-art icon (website only).
-    icon: NonEmpty | None = None
-    # Optional curated ordering for the CV. Falls back to `order`.
-    cv_order: Annotated[int, Field(ge=1)] | None = None
 
 
-class PersonalProject(OrderedMixin):
-    title: NonEmpty
-    tags: list[NonEmpty] = []
-    year: NonEmpty
-    links: list[LinkItem] = []
-    body: NonEmpty
+class PersonalProject(Project):
     kind: Literal["personal"] = "personal"
-    # Optional name of a decorative pixel-art icon (website only).
-    icon: NonEmpty | None = None
-    # Optional curated ordering for the CV. Falls back to `order`.
-    cv_order: Annotated[int, Field(ge=1)] | None = None
 
 
 class Publication(OrderedMixin):
