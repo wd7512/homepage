@@ -25,15 +25,12 @@ import base64
 import gzip
 import json
 import math
-import sys
 from pathlib import Path
 
 import numpy as np
 import torch
 import torch.nn.functional as F
 from torch import nn
-
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
 from adapters.outbound import pixel_icons
 
