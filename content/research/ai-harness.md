@@ -8,8 +8,10 @@ icon: terminal
 kind: research
 visibility: [website, cv]
 links:
-  - label: GitHub
-    url: https://github.com/wd7512/longitudinal-opencode-evaluation
+  - label: Study results
+    url: https://wd7512.github.io/longitudinal-opencode-evaluation/
+  - label: Harbor Research Runner
+    url: https://github.com/wd7512/harbor-research-runner
 ---
 
-Longitudinal evaluation of a coding-agent harness over a multi-month horizon with the model fixed, using a custom research runner, pinned tasks, repeated trials, and cost and provenance controls.
+Developed Harbor Research Runner, a scientific tool for reproducible coding-agent evaluation, and used it to study a coding-agent harness over a multi-month horizon with the model fixed, pinned tasks, repeated trials, and cost and provenance controls.

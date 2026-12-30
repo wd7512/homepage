@@ -12,4 +12,4 @@ links:
     url: https://github.com/wd7512/symbfitrs
 ---
 
-Open-source nonlinear curve-fitting library in Rust with Python bindings. Explores agent-assisted software development using paired benchmarks and automated tests to evaluate numerical accuracy, convergence and runtime.
+Open-source nonlinear curve-fitting library in Rust with Python bindings. Explores agent-assisted software development using paired benchmarks and automated tests to evaluate numerical accuracy, convergence, runtime and RAM usage.
